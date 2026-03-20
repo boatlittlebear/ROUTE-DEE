@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manual Test - Path Drawing</title>
+    <style>
+        body { margin: 20px; font-family: Arial; }
+        canvas { border: 1px solid #ccc; background: #1a1a1a; }
+        .info { margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h2>Manual Test: Path Drawing in Map Hub</h2>
+    <div class="info">
+        <strong>Test:</strong> Check if blue path is drawn when fullVisualPath has data
+    </div>
+    <canvas id="test-canvas" width="400" height="400"></canvas>
+    
+    <script>
+        const canvas = document.getElementById('test-canvas');
+        const ctx = canvas.getContext('2d');
+        const GRID_SIZE = 14;
+        
+        // Mock data
+        const fullVisualPath = [
+            { x: 200, y: 350 },
+            { x: 200, y: 200 },
+            { x: 250, y: 200 },
+            { x: 250, y: 100 },
+            { x: 300, y: 100 }
+        ];
+        
+        const userPosition = { x: 200, y: 350 };
+        
+        // Draw grid
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+        ctx.lineWidth = 1;
+        const cellW = canvas.width / GRID_SIZE;
+        const cellH = canvas.height / GRID_SIZE;
+        for (let i = 0; i <= GRID_SIZE; i++) {
+            ctx.beginPath();
+            ctx.moveTo(i * cellW, 0);
+            ctx.lineTo(i * cellW, canvas.height);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(0, i * cellH);
+            ctx.lineTo(canvas.width, i * cellH);
+            ctx.stroke();
+        }
+        
+        // Draw Path (THIS IS THE CODE THAT EXISTS IN main.js)
+        if (fullVisualPath.length > 1) {
+            ctx.strokeStyle = '#3b82f6';
+            ctx.lineWidth = Math.max(3, cellW * 0.12);
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.shadowBlur = 8;
+            ctx.shadowColor = '#3b82f6';
+            ctx.beginPath();
+            ctx.moveTo(fullVisualPath[0].x, fullVisualPath[0].y);
+            for (let i = 1; i < fullVisualPath.length; i++) {
+                ctx.lineTo(fullVisualPath[i].x, fullVisualPath[i].y);
+            }
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+        }
+        
+        // Draw user position
+        const dotRadius = 8;
+        ctx.fillStyle = '#ec4899';
+        ctx.shadowBlur = dotRadius * 2;
+        ctx.shadowColor = '#ec4899';
+        ctx.beginPath();
+        ctx.arc(userPosition.x, userPosition.y, dotRadius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(userPosition.x, userPosition.y, dotRadius * 0.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        
+        console.log('Path drawn with', fullVisualPath.length, 'points');
+        console.log('Path should be visible as blue line');
+    </script>
+</body>
+</html>

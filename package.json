@@ -1,0 +1,13 @@
+{
+  "name": "map-navigation-bugfix",
+  "version": "1.0.0",
+  "description": "Bug fixes for map navigation app",
+  "scripts": {
+    "test": "jest --verbose"
+  },
+  "devDependencies": {
+    "@jest/globals": "^29.7.0",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  }
+}

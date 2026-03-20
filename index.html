@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Route-Dee - Smart Shopping Navigation</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Selection View -->
+        <section id="selection-view" class="view">
+            <div class="retail-header">
+                <h2>Route-Dee</h2>
+                <div class="header-icons">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                </div>
+            </div>
+            <div class="search-bar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="search-icon" stroke="#9ca3af" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="product-search" placeholder="Search products...">
+            </div>
+            <div class="categories">
+                <span class="cat-pill active">All</span>
+                <span class="cat-pill">Dairy</span>
+                <span class="cat-pill">Produce</span>
+                <span class="cat-pill">Bakery</span>
+                <span class="cat-pill">Snacks</span>
+            </div>
+            <div class="recipe-banner">
+                <span class="icon">✨</span> Recipe Menu Suggestions
+            </div>
+            <div id="product-list" class="grid-list">
+                <!-- Products will be injected here -->
+            </div>
+            <div id="selection-summary" class="floating-panel retail-cart">
+                <div class="cart-summary">
+                    <span class="icon">🛒</span> <span id="item-count">0 items in cart</span>
+                    <span class="cart-total" id="cart-total">$0.00</span>
+                </div>
+                <button id="start-navigation" class="btn btn-primary" disabled>Optimize Route</button>
+            </div>
+        </section>
+        
+        <!-- Map Hub View (New Screen 2) -->
+        <section id="map-hub-view" class="view hidden map-hub-view">
+            <div class="retail-header map-header">
+                <button id="btn-back-hub" class="back-btn">←</button>
+                <h2>Optimized Route</h2>
+                <div style="width: 24px;"></div>
+            </div>
+            <div class="map-hub-stats">
+                <div class="stat-box"><span class="icon">🕒</span><br><strong>3m</strong><br><small>Estimated</small></div>
+                <div class="stat-box"><span class="icon">📍</span><br><strong>238m</strong><br><small>Distance</small></div>
+                <div class="stat-box"><span class="icon">🔥</span><br><strong>12</strong><br><small>kcal</small></div>
+            </div>
+            
+            <div class="map-hub-container" id="hub-canvas-container">
+                <!-- Canvas is now here -->
+                <canvas id="map-canvas"></canvas>
+            </div>
+            
+            <div class="map-hub-footer">
+                <div class="legend">
+                    <span class="dot user"></span> Your Position 
+                    <span class="line">||</span> Route 
+                    <span class="dot product"></span> Products
+                </div>
+                <button class="btn btn-primary" id="btn-start-ar" style="width: 100%; margin-bottom: 10px;">Start Navigation</button>
+                <button class="btn btn-secondary btn-outline" style="width: 100%;">Purchase Later</button>
+            </div>
+        </section>
+
+
+        <!-- Navigation View (AR Style) -->
+        <div id="navigation-view" class="view hidden ar-view">
+            <!-- Simulated AR Background Option -->
+            <div class="ar-background"></div>
+            
+            <div class="ar-top-bar">
+                <button class="back-btn back-ar-btn" id="btn-back">←</button>
+                <div class="ar-badge-red">AR Navigation Active</div>
+                <button class="info-btn">ⓘ</button>
+            </div>
+            
+            <!-- Mini-Map Container -->
+            <div class="ar-mini-map-container">
+                <canvas id="mini-map-canvas"></canvas>
+            </div>
+            
+            <div class="ar-progress-bar-container">
+                <div class="ar-progress-text">Progress <span class="ar-progress-count"><span id="ar-progress-current">0</span>/<span id="ar-progress-total">4</span> items</span></div>
+                <div class="ar-progress-bar"><div class="ar-progress-fill" id="ar-progress-fill"></div></div>
+            </div>
+
+            <!-- Fake AR visual hints -->
+            <div class="ar-hints">
+                <div class="ar-cursor ar-nav-arrow">
+                    <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#e60000" stroke-width="2"><path d="M12 2L2 22l10-5 10 5L12 2z"/></svg>
+                    <div class="ar-nav-label" id="ar-nav-label">→ Aisle 7</div>
+                </div>
+                <div class="floating-promo">🎁</div>
+            </div>
+
+            <!-- Bottom Floating Card (Shopping List style) -->
+            <div class="ar-bottom-card-list">
+                <div class="drag-handle"></div>
+                <h3 class="sheet-title">Shopping List</h3>
+                
+                <div class="shopping-list-item active-item">
+                    <div class="item-badge">Next</div>
+                    <div class="item-details">
+                        <h4 id="current-instruction">Fish Sauce</h4>
+                        <p id="sub-instruction">Aisle 7, Shelf C</p>
+                    </div>
+                    <button class="btn btn-got-it" id="btn-next-step">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Got it
+                    </button>
+                </div>
+                
+                <div class="shopping-list-item faded" id="upcoming-item-preview">
+                    <div class="item-badge faint" id="upcoming-badge">2</div>
+                    <div class="item-details">
+                        <h4 id="future-instruction">Olive Oil</h4>
+                        <p id="future-sub">Aisle 7, Shelf A</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary View (New) -->
+        <section id="summary-view" class="view hidden summary-view">
+            <div class="summary-header">
+                <div class="trophy-icon">🏆</div>
+                <h1>Congratulations!</h1>
+                <p>You completed your shopping journey</p>
+            </div>
+            <div class="summary-stats-grid">
+                <div class="sum-box"><span class="icon blue">🕒</span><h2>3m</h2><p>Time Spent</p></div>
+                <div class="sum-box"><span class="icon orange">🔥</span><h2>12</h2><p>Calories Burned</p></div>
+                <div class="sum-box"><span class="icon green">✓</span><h2 id="sum-items">4/4</h2><p>Items Found</p></div>
+                <div class="sum-box"><span class="icon purple">🎁</span><h2>0</h2><p>Coupons Collected</p></div>
+            </div>
+            <div class="efficient-badge">
+                <span class="star">⭐</span>
+                <div class="eff-text">
+                    <strong>Efficient Shopper!</strong>
+                    <p>You saved approximately 15 minutes by using optimized routing</p>
+                </div>
+            </div>
+            <div class="shopping-summary-box">
+                <h3>Shopping Summary</h3>
+                <!-- List could go here, omitting for brevity -->
+            </div>
+            <div style="flex: 1;"></div>
+            <button class="btn btn-primary" id="btn-home" style="width: 100%; margin-top: 20px;">Back to Home</button>
+        </section>
+
+        <!-- Promotion Modal -->
+        <div id="promo-modal" class="modal hidden">
+            <div class="modal-content glass">
+                <div class="promo-badge">HOT DEAL!</div>
+                <h3 id="promo-title">Buy 1 Get 1 Free!</h3>
+                <p id="promo-desc">Special discount on Lay's chips at Zone Snack.</p>
+                <button id="close-promo" class="btn btn-accent">Got it!</button>
+            </div>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
